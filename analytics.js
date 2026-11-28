@@ -54,14 +54,9 @@
   tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
   (document.head || document.documentElement).appendChild(tag);
 
+  /* Баннер и политика (раздел 9) спрашивают только про аналитику: ad_* остаются 'denied' из дефолта выше. */
   function applyConsent(granted) {
-    var v = granted ? 'granted' : 'denied';
-    gtag('consent', 'update', {
-      ad_storage: v,
-      ad_user_data: v,
-      ad_personalization: v,
-      analytics_storage: v
-    });
+    gtag('consent', 'update', { analytics_storage: granted ? 'granted' : 'denied' });
   }
 
   /* --- 3. Тексты баннера --- */
